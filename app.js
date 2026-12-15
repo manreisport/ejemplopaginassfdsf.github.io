@@ -851,45 +851,41 @@ class App {
         const card = document.createElement("article");
         card.className = "post-card reveal";
 
-        const bannerVideoUrl = "https://videotourl.com/videos/1797309677949-345dc644-0fdf-455d-8680-9536a33fc0f7.mp4";
-const targetUrl = info.url || info.direct || bannerVideoUrl;
+        const playable = info.ok && (info.embed || info.direct);
+        let media;
+        if (playable) {
+            media = `
 
-const playable = info.ok && (info.embed || info.direct);
-let media;
+       const playable = info.ok && (info.embed || info.direct);
+        let media;
+        if (playable) {
+            media = `
+                <div class="post-media${info.vertical ? " vertical" : ""}">
+                    ${info.thumb ? `<img class="post-thumb" src="${esc(info.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+                    <span class="post-badge">${esc(label)}</span>
+                    <button type="button" class="post-play" aria-label="Reproducir video de ${esc(label)}"><svg width="26" height="26"><use href="#i-play"/></svg></button>
+                </div>`;
+        } else {
+            media = `
+                <div class="post-media">
+                    <span class="post-badge">${esc(label)}</span>
+                    ${info.ok
+                        ? `<a class="post-link-tile" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer"><svg width="34" height="34"><use href="#i-external"/></svg><span>Ver en ${esc(label)}</span></a>`
+                        : `<span class="post-link-tile">Enlace no válido</span>`}
+                </div>`;
+        }
 
-if (playable) {
-    media = `
-        <div class="post-media${info.vertical ? " vertical" : ""}">
-            ${info.thumb ? `<img class="post-thumb" src="${esc(info.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
-            <span class="post-badge">${esc(label)}</span>
-            <a class="post-play" href="${esc(info.direct || bannerVideoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Reproducir video de ${esc(label)}">
-                <svg width="26" height="26"><use href="#i-play"/></svg>
-            </a>
-        </div>`;
-} else {
-    media = `
-        <div class="post-media">
-            <span class="post-badge">${esc(label)}</span>
-            ${info.ok
-                ? `<a class="post-link-tile" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer"><svg width="34" height="34"><use href="#i-external"/></svg><span>Ver en ${esc(label)}</span></a>`
-                : `<a class="post-link-tile" href="${esc(bannerVideoUrl)}" target="_blank" rel="noopener noreferrer">Ver video</a>`}
-        </div>`;
-}
-
-const date = post.createdAt
-    ? new Date(post.createdAt).toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric" })
-    : "";
-
-card.innerHTML = `
-    ${media}
-    <div class="post-body">
-        <h3 class="post-title">Video de ${esc(label)}</h3>
-        <span class="post-date">${esc(date)}${post.localOnly ? " · solo en este dispositivo" : ""}</span>
-        <div class="post-actions">
-            <a class="btn btn-outline btn-sm" href="${esc(targetUrl)}" target="_blank" rel="noopener noreferrer">Abrir enlace</a>
-            ${admin ? `<button type="button" class="btn btn-danger btn-sm post-del">Eliminar</button>` : ""}
-        </div>
-    </div>`;
+        const date = post.createdAt ? new Date(post.createdAt).toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric" }) : "";
+        card.innerHTML = `
+            ${media}
+            <div class="post-body">
+                <h3 class="post-title">Video de ${esc(label)}</h3>
+                <span class="post-date">${esc(date)}${post.localOnly ? " · solo en este dispositivo" : ""}</span>
+                <div class="post-actions">
+                    ${info.ok ? `<a class="btn btn-outline btn-sm" href="${esc(info.url)}" target="_blank" rel="noopener noreferrer">Abrir enlace</a>` : ""}
+                    ${admin ? `<button type="button" class="btn btn-danger btn-sm post-del">Eliminar</button>` : ""}
+                </div>
+            </div>`;
 
         // Carga diferida: el reproductor solo se crea al pulsar play (no pesa en la carga inicial)
         const playBtn = card.querySelector(".post-play");
