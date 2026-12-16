@@ -61,7 +61,7 @@ const DEFAULT_CATEGORIES = ["Hombre", "Mujer", "Unisex"]; // solo se ofrecen si 
    - Si lo dejas vacío (""), el banner muestra el degradado de la marca.
    - Recomendado: video corto (10-20 s), horizontal, de 1080p y menos de 8 MB.
    ========================================================================== */
-const HERO_VIDEO_URL = "";
+const HERO_VIDEO_URL = "https://videotourl.com/videos/1797405296569-6909a9e5-dc58-452c-b5da-cbe778b7ba0f.mp4";
 
 // Imagen por defecto para categorías sin portada (SVG interno, no hace ninguna descarga)
 const DEFAULT_CATEGORY_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(
