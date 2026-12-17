@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Perfumes Luis</title>
+    <meta name="description" content="Perfumes Luis: fragancias para cada ocasión. Paga con Yape, Plin o transferencia y coordina tu pedido por WhatsApp.">
+    <meta name="theme-color" content="#2B1620">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ICONOS (sprite SVG interno: reemplaza FontAwesome y evita descargar ~100 KB extra) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+            <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+            <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></symbol>
+            <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+            <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+            <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+            <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+        </defs>
+    </svg>
+
+    <!-- NOTIFICACIONES TOAST -->
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#home" class="logo" id="logo-btn">Perfumes <span>Luis</span></a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">Inicio</a>
+                <a href="#catalog" class="nav-link" data-section="catalog">Catálogo</a>
+                <a href="#content" class="nav-link" data-section="content">Contenido</a>
+                <a href="#favorites" class="nav-link" data-section="favorites" id="nav-favs">Favoritos</a>
+                <a href="#profile" class="nav-link" data-section="profile" id="nav-profile-link">Cuenta</a>
+                <a href="#admin" class="nav-link admin-only-nav hidden" data-section="admin" id="nav-admin">Admin</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="search-trigger" aria-label="Buscar">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="icon-btn position-relative" id="cart-trigger" data-section="cart" aria-label="Carrito">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-badge hidden" id="cart-badge">0</span>
+                </button>
+                <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Menú">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUSCADOR SUPERIOR DESPLEGABLE -->
+    <div id="search-overlay" class="search-overlay">
+        <div class="search-container">
+            <input type="text" id="global-search-input" placeholder="¿Qué fragancia buscas?" autocomplete="off">
+            <button id="close-search" class="close-btn" aria-label="Cerrar búsqueda">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL (SPA) -->
+    <main class="main-content">
+
+        <!-- MODAL DE CHECKOUT: "Completa tus datos" (los campos se generan en app.js → CHECKOUT_FIELDS) -->
+        <div id="payment-modal" class="payment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+            <div class="payment-modal-content checkout-modal">
+                <h3 id="pay-title">Completa tus datos</h3>
+                <p class="modal-main-text">Los usamos para preparar tu envío. Aquí mismo tienes los datos de pago; también te los confirmamos por WhatsApp.</p>
+                <form id="checkout-form" novalidate>
+                    <div class="ship-options" role="radiogroup" aria-label="Tipo de envío">
+                        <label class="ship-option"><input type="radio" name="ship-type" value="lima" checked><span><strong>Envío a Lima</strong><small>S/ 15.00</small></span></label>
+                        <label class="ship-option"><input type="radio" name="ship-type" value="shalom"><span><strong>Provincias por Shalom</strong><small>Pago en agencia / por confirmar</small></span></label>
+                    </div>
+                    <div class="form-grid"></div>
+                    <div class="checkout-summary">
+                        <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">S/ 0.00</span></div>
+                        <div class="summary-row"><span>Envío</span><span id="co-shipping">S/ 15.00</span></div>
+                        <div class="summary-row summary-total"><span>Total</span><span id="co-total">S/ 0.00</span></div>
+                    </div>
+                    <details class="pay-details">
+                        <summary>Ver datos de pago</summary>
+                        <div class="js-pay-data"></div>
+                    </details>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" id="close-payment-modal">Cancelar</button>
+                        <button type="submit" class="btn btn-black" id="confirm-whatsapp-btn">Coordinar compra por WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL "VER DETALLES" DE PRODUCTO (se rellena en app.js → openProductModal) -->
+        <div id="product-modal" class="payment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pd-title">
+            <div class="payment-modal-content product-modal">
+                <button type="button" class="pd-close" id="pd-close" aria-label="Cerrar detalles">&times;</button>
+                <div class="pd-gallery">
+                    <div class="pd-main">
+                        <img id="pd-img" alt="">
+                        <button type="button" class="pd-nav pd-prev" aria-label="Foto anterior">&#8249;</button>
+                        <button type="button" class="pd-nav pd-next" aria-label="Foto siguiente">&#8250;</button>
+                    </div>
+                    <div class="pd-thumbs" id="pd-thumbs"></div>
+                </div>
+                <div class="pd-info" id="pd-info"></div>
+            </div>
+        </div>
+
+        <!-- MODAL INFORMATIVO: Cantidades y Rendimiento / Envíos / Pagos y Proceso -->
+        <div id="info-modal" class="payment-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-title">
+            <div class="payment-modal-content info-modal">
+                <button type="button" class="pd-close" id="info-close" aria-label="Cerrar">&times;</button>
+                <h3 id="info-title">Cantidades y Rendimiento</h3>
+                <p class="modal-main-text">Todo lo que necesitas saber antes de coordinar tu compra.</p>
+
+                <details class="info-acc" name="info" open>
+                    <summary>Cantidades y Rendimiento</summary>
+                    <div class="info-body">
+                        <h5>¿A cuántas atomizaciones equivalen los diferentes tamaños?</h5>
+                        <p>Entendemos que quieras saber cuánto durará tu fragancia. Aquí tienes un estimado promedio de uso para nuestros formatos:</p>
+                        <ul class="spray-list">
+                            <li><span class="spray-ml">3 ml</span><span><strong>Aprox. 50 sprays</strong><small>Ideal para probar una fragancia.</small></span></li>
+                            <li><span class="spray-ml">5 ml</span><span><strong>Aprox. 90 sprays</strong><small>Perfecto para llevar de viaje.</small></span></li>
+                            <li><span class="spray-ml">10 ml</span><span><strong>Aprox. 180 sprays</strong><small>Para uso regular.</small></span></li>
+                            <li><span class="spray-ml">30 ml</span><span><strong>Aprox. 450 sprays</strong><small>Tu favorito de siempre.</small></span></li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="info-acc" name="info">
+                    <summary>Envíos y Cobertura</summary>
+                    <div class="info-body">
+                        <h5>¿Realizan envíos a todo el Perú?</h5>
+                        <ul class="info-list">
+                            <li>Sí, llegamos a todo el país.</li>
+                            <li><strong>Para Lima:</strong> contamos con servicio de entrega a domicilio.</li>
+                            <li><strong>Para Provincia:</strong> realizamos los envíos principalmente a través de la agencia Shalom (con recojo en agencia), garantizando que tu perfume llegue seguro.</li>
+                        </ul>
+                        <h5>¿Cuál es el costo del envío?</h5>
+                        <ul class="info-list">
+                            <li><strong>En Lima:</strong> el costo varía según el distrito (se cotiza al momento de la compra).</li>
+                            <li><strong>En Provincia:</strong> el costo de envío por Shalom suele oscilar entre S/ 12 y S/ 15, dependiendo del destino exacto.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="info-acc" name="info">
+                    <summary>Métodos de Pago y Proceso</summary>
+                    <div class="info-body">
+                        <h5>¿Cómo puedo pagar mi pedido?</h5>
+                        <ul class="info-list"><li>Aceptamos transferencias bancarias, Yape y Plin.</li></ul>
+                        <div class="js-pay-data"></div>
+                        <h5>¿Existe la opción de pago contraentrega?</h5>
+                        <ul class="info-list">
+                            <li><strong>Solo para Lima:</strong> sí, ofrecemos pago contraentrega. Para acceder a esta modalidad, solicitamos un adelanto de S/ 10 para separar tu producto y coordinar la ruta del motorizado. El saldo restante lo cancelas al recibir el perfume.</li>
+                            <li><strong>Para Provincia:</strong> el pago debe ser completado antes del envío.</li>
+                        </ul>
+                        <h5>¿Cómo realizo mi compra?</h5>
+                        <p>Nuestro proceso es personalizado para asesorarte mejor:</p>
+                        <ol class="info-steps">
+                            <li>Elige el perfume que te interesa en la web.</li>
+                            <li>Haz clic en "Coordinar compra".</li>
+                            <li>Te atenderemos directamente para confirmar stock, gestionar el pago y coordinar tus datos de envío.</li>
+                        </ol>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: INICIO (HOME) -->
+        <section id="section-home" class="app-section active">
+            <div class="hero" id="hero">
+                <!-- ==================================================================
+                     VIDEO DE FONDO DEL BANNER PRINCIPAL
+                     >>> LA URL DEL VIDEO .mp4 SE PEGA EN app.js, en la constante
+                         HERO_VIDEO_URL (está al inicio del archivo, busca "HERO_VIDEO_URL").
+                     Si la constante está vacía, el banner muestra el degradado de la marca.
+                     ================================================================== -->
+                <div class="hero-media" aria-hidden="true">
+                    <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+                    <!-- Capa oscura semitransparente para que los textos se lean bien (se ajusta con --hero-overlay en styles.css) -->
+                    <div class="hero-overlay"></div>
+                </div>
+
+                <div class="hero-inner">
+                    <div class="hero-copy">
+                        <p class="hero-tag">Colección 2026</p>
+                        <h1 class="hero-title">Una fragancia que se recuerda</h1>
+                        <p class="hero-subtitle">Elige tu perfume, paga con Yape, Plin o transferencia y coordina la entrega por WhatsApp.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-gold" onclick="window.location.hash = '#catalog'">Ver catálogo</button>
+                            <button class="btn btn-ghost" onclick="app.filterNewArrivals()">Novedades</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORÍAS (dinámicas: las creadas en el Admin + las detectadas en productos) -->
+            <div class="section-container">
+                <h2 class="section-title text-center reveal">Compra por categoría</h2>
+                <div class="categories-grid" id="home-categories"></div>
+            </div>
+
+            <!-- NOVEDADES Y DESTACADOS -->
+            <div class="section-container">
+                <div class="section-header-flex reveal">
+                    <h2 class="section-title">Lo nuevo en tienda</h2>
+                    <button class="link-btn" onclick="window.location.hash = '#catalog'">Ver todo</button>
+                </div>
+                <div class="products-grid" id="featured-products"></div>
+            </div>
+
+            <!-- CONTENIDO RECIENTE (videos del dueño) — se oculta si no hay posts -->
+            <div class="section-container hidden" id="home-posts-section">
+                <div class="section-header-flex reveal">
+                    <h2 class="section-title">Mira lo último</h2>
+                    <button class="link-btn" onclick="window.location.hash = '#content'">Ver todo el contenido</button>
+                </div>
+                <div class="posts-grid" id="home-posts"></div>
+            </div>
+
+            <!-- BANNER SECUNDARIO -->
+            <div class="section-container">
+                <div class="promo-banner reveal">
+                    <div class="promo-text-content">
+                        <span class="promo-tag">Pedidos por WhatsApp</span>
+                        <h2>Elegancia en cada gota</h2>
+                        <p>Arma tu carrito, paga por Yape, Plin o transferencia BCP y recibe atención directa del vendedor.</p>
+                        <button class="btn btn-gold" onclick="window.location.hash = '#catalog'">Descubrir colección</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CATÁLOGO -->
+        <section id="section-catalog" class="app-section">
+            <div class="catalog-layout">
+                <aside class="catalog-sidebar" id="catalog-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Filtros</h3>
+                        <button class="close-sidebar-btn" id="close-filters-btn">Cerrar</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4 class="filter-title">Categorías</h4>
+                        <div class="filter-options-list" id="filter-categories-container"></div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Precio máximo</h4>
+                        <div class="price-range-wrapper">
+                            <input type="range" id="price-range" min="0" max="500" value="500" step="5">
+                            <div class="price-labels">
+                                <span>S/ 0</span>
+                                <span id="price-range-val">S/ 500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4 class="filter-title">Ordenar por</h4>
+                        <select id="sort-select" class="form-control">
+                            <option value="newest">Más nuevos</option>
+                            <option value="price-asc">Menor precio</option>
+                            <option value="price-desc">Mayor precio</option>
+                            <option value="popular">Más vendidos</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-black btn-full" id="clear-filters">Limpiar filtros</button>
+                </aside>
+
+                <div class="catalog-main">
+                    <div class="catalog-top-bar">
+                        <p class="products-count" id="products-count-label">Cargando productos...</p>
+                        <button class="btn btn-outline mobile-filter-trigger" id="mobile-filter-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                            Filtrar
+                        </button>
+                    </div>
+
+                    <div class="products-grid" id="catalog-products-grid"></div>
+
+                    <div class="empty-state hidden" id="catalog-empty-state">
+                        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        <h3>No encontramos productos</h3>
+                        <p>Prueba ajustando los filtros o realizando otra búsqueda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONTENIDO (posts por URL de video, publicados desde el Admin) -->
+        <section id="section-content" class="app-section">
+            <div class="section-container">
+                <h1 class="page-title reveal">Contenido</h1>
+                <p class="page-lead reveal">Videos y publicaciones de Perfumes Luis.</p>
+                <div class="posts-grid" id="content-posts-grid"></div>
+                <div class="empty-state hidden" id="content-empty-state">
+                    <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+                    <h3>Aún no hay publicaciones</h3>
+                    <p>Pronto compartiremos videos y novedades aquí.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: FAVORITOS -->
+        <section id="section-favorites" class="app-section">
+            <div class="section-container">
+                <h1 class="page-title">Mis favoritos</h1>
+                <div class="products-grid" id="favorites-grid"></div>
+                <div class="empty-state hidden" id="favs-empty-state">
+                    <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <h3>Tu lista de favoritos está vacía</h3>
+                    <p>Explora la tienda y guarda los perfumes que más te gusten.</p>
+                    <button class="btn btn-black" onclick="window.location.hash = '#catalog'">Explorar catálogo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CARRITO -->
+        <section id="section-cart" class="app-section">
+            <div class="cart-layout-container">
+                <div class="cart-items-section">
+                    <h1 class="page-title">Tu carrito</h1>
+                    <div id="cart-items-list"></div>
+                    <div class="empty-state hidden" id="cart-empty-state">
+                        <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Aún no has añadido perfumes a tu carrito de compras.</p>
+                        <button class="btn btn-black" onclick="window.location.hash = '#catalog'">Ver catálogo</button>
+                    </div>
+                </div>
+
+                <div class="cart-summary-section" id="cart-summary-panel">
+                    <h3>Resumen de compra</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">S/ 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span class="ship-note" id="cart-shipping">Se define al finalizar</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row summary-total">
+                        <span>Total estimado</span>
+                        <span id="cart-total">S/ 0.00</span>
+                    </div>
+                    <p class="checkout-hint">Completarás tus datos de envío (Lima S/ 15.00 o Shalom a provincias) y la compra se coordina por WhatsApp.</p>
+                    <button class="btn btn-black btn-full" id="checkout-btn">Coordinar compra</button>
+                    <button class="btn btn-outline btn-full" id="clear-cart-btn" style="margin-top: 10px;">Vaciar carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PERFIL / AUTENTICACIÓN -->
+        <section id="section-profile" class="app-section">
+            <div class="auth-wrapper hidden" id="auth-container">
+                <div class="auth-card" id="login-card">
+                    <h2>Iniciar sesión</h2>
+                    <p class="auth-subtitle">Accede a tus pedidos, favoritos y personaliza tu perfil.</p>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Correo electrónico</label>
+                            <input type="email" id="login-email" class="form-control" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña</label>
+                            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-black btn-full">Ingresar</button>
+                    </form>
+                    <p class="auth-switch">¿No tienes cuenta? <a href="#" id="go-to-register">Regístrate ahora</a></p>
+                </div>
+
+                <div class="auth-card hidden" id="register-card">
+                    <h2>Crear cuenta</h2>
+                    <p class="auth-subtitle">Sé parte de Perfumes Luis y guarda tus favoritos y pedidos.</p>
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre completo</label>
+                            <input type="text" id="register-name" class="form-control" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Correo electrónico</label>
+                            <input type="email" id="register-email" class="form-control" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña (mínimo 6 caracteres)</label>
+                            <input type="password" id="register-password" class="form-control" placeholder="••••••••" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-black btn-full">Registrarse</button>
+                    </form>
+                    <p class="auth-switch">¿Ya tienes una cuenta? <a href="#" id="go-to-login">Inicia sesión</a></p>
+                </div>
+            </div>
+
+            <div class="profile-dashboard hidden" id="profile-dashboard">
+                <div class="profile-header-grid">
+                    <div class="profile-avatar-wrapper">
+                        <img src="" alt="Avatar de usuario" id="user-profile-img" class="user-avatar" width="120" height="120">
+                    </div>
+                    <div class="profile-meta">
+                        <h2 id="user-display-name">Cargando...</h2>
+                        <p id="user-display-email">correo@usuario.com</p>
+                        <span class="user-role-badge" id="user-role-badge">Cliente</span>
+                        <p class="member-since" id="user-register-date">Miembro desde: --/--/----</p>
+                    </div>
+                </div>
+
+                <div class="profile-tabs">
+                    <button class="profile-tab active" data-tab="orders">Mis pedidos</button>
+                    <button class="profile-tab" data-tab="edit-profile">Editar cuenta</button>
+                </div>
+
+                <div class="profile-tab-content active" id="tab-orders">
+                    <h3>Historial de pedidos</h3>
+                    <div id="orders-list-container"></div>
+                </div>
+
+                <div class="profile-tab-content" id="tab-edit-profile">
+                    <h3>Información de la cuenta</h3>
+                    <form id="edit-profile-form" class="modern-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="edit-name">Nombre completo</label>
+                                <input type="text" id="edit-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-photo-url">URL de foto de perfil</label>
+                                <input type="url" id="edit-photo-url" class="form-control" placeholder="https://ejemplo.com/tu-foto.jpg">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-black">Guardar cambios</button>
+                    </form>
+
+                    <h3 style="margin-top: 40px;">Cambiar contraseña</h3>
+                    <form id="change-password-form" class="modern-form">
+                        <div class="form-group max-w-md">
+                            <label for="new-password">Nueva contraseña (mínimo 6 caracteres)</label>
+                            <input type="password" id="new-password" class="form-control" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-black">Actualizar contraseña</button>
+                    </form>
+
+                    <div class="profile-action-footer">
+                        <button class="btn btn-outline" id="logout-btn">Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PANEL ADMINISTRADOR -->
+        <section id="section-admin" class="app-section">
+            <div class="admin-dashboard-container">
+                <aside class="admin-sidebar">
+                    <div class="admin-profile">
+                        <h4>Administrador</h4>
+                        <p>Panel de control de Perfumes Luis</p>
+                    </div>
+                    <nav class="admin-nav-tabs">
+                        <button class="admin-tab-btn active" data-admin-tab="dashboard">Dashboard</button>
+                        <button class="admin-tab-btn" data-admin-tab="add-product">Agregar producto</button>
+                        <button class="admin-tab-btn" data-admin-tab="warehouse">Almacén (CRUD)</button>
+                        <button class="admin-tab-btn" data-admin-tab="categories">Categorías</button>
+                        <button class="admin-tab-btn" data-admin-tab="posts">Panel de Posts</button>
+                        <button class="admin-tab-btn" data-admin-tab="orders">Pedidos recibidos</button>
+                    </nav>
+                </aside>
+
+                <div class="admin-main-content">
+                    
+                    <!-- Tab: Dashboard -->
+                    <div class="admin-tab-pane active" id="admin-tab-dashboard">
+                        <h2>Dashboard operativo</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Total usuarios</h3>
+                                <p class="stat-number" id="stat-total-users">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total productos</h3>
+                                <p class="stat-number" id="stat-total-products">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Pedidos realizados</h3>
+                                <p class="stat-number" id="stat-total-orders">0</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-visuals">
+                            <div class="chart-container">
+                                <h3>Estadísticas de tráfico y pedidos</h3>
+                                <canvas id="admin-stats-chart" width="400" height="150"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Agregar Producto -->
+                    <div class="admin-tab-pane" id="admin-tab-add-product">
+                        <h2 id="form-product-title">Nuevo producto</h2>
+                        <form id="product-form" class="modern-form">
+                            <input type="hidden" id="form-product-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="product-name">Nombre del producto</label>
+                                    <input type="text" id="product-name" class="form-control" required placeholder="Ej: Eau de Parfum 100 ml">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-category">Categoría</label>
+                                    <select id="product-category" class="form-control" required>
+                                        <!-- Se llena con las categorías creadas en la pestaña "Categorías" -->
+                                    </select>
+                                    <small class="field-hint">¿Falta una? Créala en la pestaña <strong>Categorías</strong>.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="product-stock">Stock inicial</label>
+                                    <input type="number" id="product-stock" class="form-control" required min="0" placeholder="50">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Fotos del producto (máximo 3)</label>
+                                    <div class="img-slots" id="img-slots"></div>
+                                    <small class="field-hint">La primera foto es la principal (obligatoria). Se optimizan automáticamente.</small>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Presentaciones y precios</label>
+                                    <div class="size-rows" id="size-rows"></div>
+                                    <div><button type="button" class="btn btn-outline btn-sm" id="add-size-btn">Agregar presentación</button></div>
+                                    <small class="field-hint">Cada ml tiene su precio propio y a más ml debe costar más. Las filas vacías se ignoran.</small>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="product-desc">Descripción completa</label>
+                                    <textarea id="product-desc" class="form-control" rows="4" required placeholder="Notas olfativas, tamaño, duración y recomendaciones de uso."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-black" id="submit-product-btn">Publicar producto</button>
+                                <button type="button" class="btn btn-outline" id="cancel-edit-btn" style="display: none;">Cancelar edición</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tab: Almacén -->
+                    <div class="admin-tab-pane" id="admin-tab-warehouse">
+                        <div class="section-header-flex">
+                            <h2>Gestión de inventario (almacén)</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Imagen</th>
+                                        <th>Nombre</th>
+                                        <th>Categoría</th>
+                                        <th>Precio</th>
+                                        <th>Stock</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="warehouse-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Categorías (NUEVO) -->
+                    <div class="admin-tab-pane" id="admin-tab-categories">
+                        <h2>Categorías</h2>
+                        <p class="admin-lead">Las categorías que crees aparecen en el formulario de productos, en los filtros y en el inicio de la tienda. La imagen de portada se muestra en la tarjeta de cada categoría.</p>
+
+                        <h3 class="cat-form-title" id="category-form-title">Agregar categoría</h3>
+                        <form id="category-form" class="modern-form cat-form">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="category-name">Nombre de la categoría</label>
+                                    <input type="text" id="category-name" class="form-control" maxlength="40" required placeholder="Ej: Fragancias árabes" autocomplete="off">
+                                    <small class="field-hint" id="category-name-hint"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="category-img-file">Imagen de portada (subir archivo)</label>
+                                    <input type="file" id="category-img-file" class="form-control" accept="image/*">
+                                    <small class="field-hint">Se optimiza automáticamente. Ideal: imagen vertical (4:5).</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="category-img-url">…o pega la URL de una imagen</label>
+                                    <input type="url" id="category-img-url" class="form-control" placeholder="https://ejemplo.com/portada.jpg" autocomplete="off">
+                                    <small class="field-hint" id="category-img-hint" aria-live="polite"></small>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label>Vista previa de la tarjeta</label>
+                                    <div class="cat-preview" aria-live="polite">
+                                        <img class="category-img" id="category-preview-img" alt="Vista previa de la portada">
+                                        <div class="category-overlay">
+                                            <span class="category-name" id="category-preview-name">Nombre de la categoría</span>
+                                            <span class="category-cta">Ver perfumes</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn btn-outline btn-sm hidden" id="category-img-clear">Quitar imagen</button>
+                                    </div>
+                                    <small class="field-hint">Si no eliges portada, se usará la foto de un producto de la categoría o una imagen por defecto.</small>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-black" id="submit-category-btn">Crear categoría</button>
+                                <button type="button" class="btn btn-outline hidden" id="category-cancel-btn">Cancelar edición</button>
+                            </div>
+                        </form>
+
+                        <h3 class="cat-form-title">Categorías existentes</h3>
+                        <ul class="cat-list" id="categories-list"></ul>
+                    </div>
+
+                    <!-- Tab: Panel de Posts (NUEVO) -->
+                    <div class="admin-tab-pane" id="admin-tab-posts">
+                        <h2>Panel de Posts</h2>
+                        <p class="admin-lead">Pega la URL de un video de TikTok, YouTube, Instagram, Facebook o un enlace directo (.mp4). Se publicará en la sección Contenido de la web.</p>
+                        <form id="post-form" class="inline-form">
+                            <div class="form-group grow">
+                                <label for="post-url">URL del video</label>
+                                <input type="url" id="post-url" class="form-control" required placeholder="https://www.tiktok.com/@perfumesluisito/video/...">
+                                <small class="field-hint" id="post-url-hint" aria-live="polite"></small>
+                            </div>
+                            <button type="submit" class="btn btn-black">Publicar</button>
+                        </form>
+                        <div class="posts-grid admin-posts" id="admin-posts-list"></div>
+                    </div>
+
+                    <!-- Tab: Pedidos -->
+                    <div class="admin-tab-pane" id="admin-tab-orders">
+                        <h2>Registro de pedidos globales</h2>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID pedido</th>
+                                        <th>Cliente / Email</th>
+                                        <th>Fecha</th>
+                                        <th>Productos</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER GENERAL -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Perfumes Luis</h3>
+                <p>Fragancias para cada ocasión. Atención directa y personalizada por WhatsApp.</p>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/profile.php?id=61560418533706" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><svg width="20" height="20"><use href="#i-facebook"/></svg></a>
+                    <a href="https://www.instagram.com/perfumes.luisito/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><svg width="20" height="20"><use href="#i-instagram"/></svg></a>
+                    <a href="https://www.tiktok.com/@perfumesluisito?lang=es" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok"><svg width="20" height="20"><use href="#i-tiktok"/></svg></a>
+                    <a href="https://wa.me/51920700665" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp"><svg width="20" height="20"><use href="#i-whatsapp"/></svg></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#catalog">Catálogo</a></li>
+                    <li><a href="#content">Contenido</a></li>
+                    <li><a href="#favorites">Mis favoritos</a></li>
+                    <li><a href="#profile">Mi cuenta</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contacto</h4>
+                <p>Escríbenos por WhatsApp para consultas de fragancias, disponibilidad y envíos.</p>
+                <p><a class="footer-phone" href="https://wa.me/51920700665" target="_blank" rel="noopener noreferrer">920 700 665</a></p>
+                <p><a class="footer-phone" href="https://wa.me/51933793291" target="_blank" rel="noopener noreferrer">933 793 291</a></p>
+            </div>
+
+            <div class="footer-info">
+                <h4>Información</h4>
+                <p>Rendimiento por tamaño, envíos, métodos de pago y cómo comprar.</p>
+                <button type="button" class="footer-info-btn" data-open-info aria-haspopup="dialog">Cantidades y Rendimiento</button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Perfumes Luis. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- INCLUSIÓN DE MÓDULOS DE APLICACIÓN (type="module" ya es diferido: no bloquea el render) -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
